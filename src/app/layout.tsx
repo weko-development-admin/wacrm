@@ -38,7 +38,8 @@ const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: "/icon" }],
+    icon: [{ url: "/weko.svg", type: "image/svg+xml" }],
+    shortcut: "/weko.svg",
   },
   formatDetection: {
     email: false,

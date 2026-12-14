@@ -88,7 +88,7 @@ export function BrowserNotificationsCard({ className }: { className?: string }) 
     try {
       new Notification(t('testTitle'), {
         body: t('testBody'),
-        icon: '/icon',
+        icon: '/weko.svg',
         tag: 'Weko Connect-test-notification',
       });
     } catch {
