@@ -51,9 +51,9 @@ export function ActivityFeed({ items, loading }: ActivityFeedProps) {
     i === 0 || totalLoaded > PAGE_SIZES[i - 1]
 
   return (
-    <section className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-      <header className="flex items-center justify-between border-b border-border px-5 py-4">
-        <h2 className="text-base font-medium text-foreground">{t('title')}</h2>
+    <section className="overflow-hidden rounded-xl border border-border/75 bg-card shadow-xs">
+      <header className="flex items-center justify-between border-b border-border/75 px-5 py-3.5">
+        <h2 className="text-base font-semibold tracking-tight text-foreground">{t('title')}</h2>
         <Link
           href="/inbox"
           className="text-xs font-medium text-primary hover:text-primary/80"

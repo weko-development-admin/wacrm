@@ -100,20 +100,24 @@ function SignupPageInner() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md border-border bg-card">
-          <CardHeader className="items-center text-center">
-            <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--primary-soft)_0%,transparent_55%)]"
+        />
+        <Card className="relative w-full max-w-md rounded-2xl border-border/80 bg-card/95 shadow-2xl backdrop-blur-md">
+          <CardHeader className="items-center space-y-2 text-center">
+            <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 ring-1 ring-primary/25">
               <CheckCircle className="h-6 w-6 text-primary" />
             </div>
-            <CardTitle className="text-xl text-foreground">
+            <CardTitle className="text-xl font-semibold tracking-tight text-foreground">
               {t("checkEmailTitle")}
             </CardTitle>
             <CardDescription className="text-muted-foreground">
               {t.rich("checkEmailDesc", {
                 email,
                 strong: (chunks) => (
-                  <span className="text-foreground">{chunks}</span>
+                  <span className="font-medium text-foreground">{chunks}</span>
                 ),
               })}
             </CardDescription>
@@ -128,7 +132,7 @@ function SignupPageInner() {
             >
               <Button
                 variant="outline"
-                className="w-full border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+                className="h-10 w-full"
               >
                 {t("backToSignIn")}
               </Button>
@@ -140,10 +144,14 @@ function SignupPageInner() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md border-border bg-card">
-        <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--primary-soft)_0%,transparent_55%)]"
+      />
+      <Card className="relative w-full max-w-md rounded-2xl border-border/80 bg-card/95 shadow-2xl backdrop-blur-md">
+        <CardHeader className="items-center space-y-2 pb-2 text-center">
+          <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 ring-1 ring-primary/25 shadow-xs">
             {inviteToken ? (
               <UsersRound className="h-6 w-6 text-primary" />
             ) : (
@@ -151,14 +159,14 @@ function SignupPageInner() {
               <img
                 src="/weko.svg"
                 alt="Weko Connect"
-                className="h-8 w-8 object-contain"
+                className="h-7 w-7 object-contain"
               />
             )}
           </div>
-          <CardTitle className="text-xl text-foreground">
+          <CardTitle className="text-xl font-semibold tracking-tight text-foreground">
             {inviteToken ? t("titleJoin") : t("title")}
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
+          <CardDescription className="text-sm text-muted-foreground">
             {inviteToken ? t("descJoin") : t("desc")}
           </CardDescription>
         </CardHeader>

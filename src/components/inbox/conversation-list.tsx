@@ -238,11 +238,11 @@ export function ConversationList({
 
   return (
     // w-full on mobile so the list occupies the whole viewport when it's
-    // the single pane showing; fixed 320px on desktop where it shares the
+    // the single pane showing; fixed 336px on desktop where it shares the
     // row with the thread + contact sidebar.
-    <div className="flex h-full w-full flex-col border-r border-border bg-card lg:w-80">
+    <div className="flex h-full w-full flex-col border-r border-border/80 bg-card/90 lg:w-[336px]">
       {/* Search + Filter */}
-      <div className="space-y-2 border-b border-border p-3">
+      <div className="space-y-2.5 border-b border-border/80 p-3">
         <div className="flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -250,19 +250,19 @@ export function ConversationList({
               value={search}
               onChange={handleSearchChange}
               placeholder={t("searchPlaceholder")}
-              className="border-border bg-muted pl-9 text-sm text-foreground placeholder-muted-foreground focus:border-primary/50"
+              className="h-9 rounded-xl border-border/70 bg-muted/60 pl-9 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary/50"
             />
           </div>
           {onNewConversation && (
             <GatedButton
-              variant="outline"
+              variant="default"
               size="icon"
               canAct={canSend}
               gateReason={tGate("reasons.sendMessages")}
               title={t("newMessage")}
               aria-label={t("newMessage")}
               onClick={onNewConversation}
-              className="shrink-0"
+              className="h-9 w-9 shrink-0 rounded-xl"
             >
               <SquarePen className="h-4 w-4" />
             </GatedButton>
@@ -439,7 +439,7 @@ export function ConversationList({
             <p className="text-sm text-muted-foreground">{t("noConversations")}</p>
           </div>
         ) : (
-          <div className="flex flex-col">
+          <div className="flex flex-col gap-0.5 p-2">
             {filtered.map((conv) => (
               <ConversationItem
                 key={conv.id}
@@ -489,12 +489,12 @@ function ConversationItem({
     <button
       onClick={handleClick}
       className={cn(
-        "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50",
-        isActive && "border-l-2 border-primary bg-muted/70"
+        "group relative flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-150 hover:bg-muted/60",
+        isActive && "bg-primary-soft ring-1 ring-primary/20 hover:bg-primary-soft"
       )}
     >
       {/* Avatar */}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-foreground ring-1 ring-border/70">
         {contact?.avatar_url ? (
           <img
             src={contact.avatar_url}
@@ -504,34 +504,48 @@ function ConversationItem({
         ) : (
           initials
         )}
+        <span
+          className={cn(
+            "absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-card",
+            STATUS_COLORS[conversation.status]
+          )}
+          title={conversation.status}
+        />
       </div>
 
       {/* Content */}
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-medium text-foreground">
+          <span
+            className={cn(
+              "truncate text-sm",
+              conversation.unread_count > 0 || isActive
+                ? "font-semibold text-foreground"
+                : "font-medium text-foreground/90"
+            )}
+          >
             {displayName}
           </span>
-          <span className="shrink-0 text-[10px] text-muted-foreground">{timeAgo}</span>
+          <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+            {timeAgo}
+          </span>
         </div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
-          <p className="truncate text-xs text-muted-foreground">
+          <p
+            className={cn(
+              "truncate text-xs",
+              conversation.unread_count > 0
+                ? "font-medium text-foreground/80"
+                : "text-muted-foreground"
+            )}
+          >
             {conversation.last_message_text || t("noMessagesYet")}
           </p>
-          <div className="flex shrink-0 items-center gap-1.5">
-            {conversation.unread_count > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
-                {conversation.unread_count}
-              </span>
-            )}
-            <span
-              className={cn(
-                "h-2 w-2 rounded-full",
-                STATUS_COLORS[conversation.status]
-              )}
-              title={conversation.status}
-            />
-          </div>
+          {conversation.unread_count > 0 && (
+            <span className="flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold tabular-nums text-primary-foreground shadow-2xs">
+              {conversation.unread_count}
+            </span>
+          )}
         </div>
       </div>
     </button>

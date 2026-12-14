@@ -177,8 +177,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
       <ScrollArea className="flex-1">
         <div className="p-4">
           {/* Contact Info */}
-          <div className="flex flex-col items-center text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted text-lg font-semibold text-foreground">
+          <div className="flex flex-col items-center rounded-2xl border border-border/60 bg-card-2/60 px-4 py-5 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/12 text-lg font-semibold text-primary ring-2 ring-primary/20">
               {contact.avatar_url ? (
                 <img
                   src={contact.avatar_url}
@@ -193,7 +193,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               {displayName}
             </h3>
             {contact.company && (
-              <p className="text-xs text-muted-foreground">{contact.company}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{contact.company}</p>
             )}
           </div>
 
@@ -324,7 +324,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 deals.map((deal) => (
                   <div
                     key={deal.id}
-                    className="rounded-lg bg-muted px-3 py-2"
+                    className="rounded-xl border border-border/60 bg-card-2/70 px-3 py-2.5"
                   >
                     <p className="text-sm font-medium text-foreground">
                       {deal.title}
@@ -384,7 +384,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 {notes.map((note) => (
                   <div
                     key={note.id}
-                    className="rounded-lg bg-muted px-3 py-2"
+                    className="rounded-xl border border-border/60 bg-card-2/70 px-3 py-2.5"
                   >
                     <p className="whitespace-pre-wrap text-xs text-muted-foreground">
                       {note.note_text}

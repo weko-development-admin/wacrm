@@ -162,14 +162,18 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md border-border bg-card">
-        <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--primary-soft)_0%,transparent_55%)]"
+      />
+      <Card className="relative w-full max-w-md rounded-2xl border-border/80 bg-card/95 shadow-2xl backdrop-blur-md">
+        <CardHeader className="items-center space-y-2 pb-2 text-center">
+          <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/12 ring-1 ring-primary/25">
             <KeyRound className="h-6 w-6 text-primary" />
           </div>
-          <CardTitle className="text-xl text-foreground">{t("title")}</CardTitle>
-          <CardDescription className="text-muted-foreground">
+          <CardTitle className="text-xl font-semibold tracking-tight text-foreground">{t("title")}</CardTitle>
+          <CardDescription className="text-sm text-muted-foreground">
             {t("desc")}
           </CardDescription>
         </CardHeader>

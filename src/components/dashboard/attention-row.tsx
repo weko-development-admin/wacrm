@@ -22,7 +22,7 @@ const TONE_CLASS: Record<Tone, string> = {
 }
 
 const TILE_CLASS =
-  'group flex w-full items-center gap-3 rounded-xl bg-card px-4 py-3 text-left ring-1 ring-foreground/10 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+  'group flex w-full items-center gap-3.5 rounded-xl border border-border/75 bg-card px-4 py-3.5 text-left shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-border hover:bg-card-2 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 function TileBody({
   icon: Icon,

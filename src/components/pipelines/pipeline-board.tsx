@@ -211,21 +211,21 @@ function StageColumn({
     // restore the flex-1 share-the-row behavior. The droppable ref is
     // on the inner messages region below — intentionally NOT here, so
     // a drag over the column header doesn't highlight the whole column.
-    <div className="flex w-[85vw] min-w-[260px] max-w-[320px] shrink-0 snap-start flex-col rounded-xl border border-border bg-card/60 p-4 lg:w-auto lg:max-w-none lg:flex-1 lg:basis-[260px] lg:shrink lg:snap-none">
+    <div className="flex w-[85vw] min-w-[272px] max-w-[330px] shrink-0 snap-start flex-col rounded-2xl border border-border/75 bg-card/85 p-4 shadow-xs lg:w-auto lg:max-w-none lg:flex-1 lg:basis-[272px] lg:shrink lg:snap-none">
       {/* 3px colored top border — sits above the column's padding */}
       <div
-        className="-mx-4 -mt-4 h-[3px] rounded-t-xl"
+        className="-mx-4 -mt-4 h-1 rounded-t-2xl"
         style={{ backgroundColor: stage.color }}
       />
       <div className="flex items-center justify-between pt-3">
-        <h3 className="truncate text-sm font-semibold text-foreground">
+        <h3 className="truncate text-sm font-semibold tracking-tight text-foreground">
           {stage.name}
         </h3>
-        <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+        <span className="shrink-0 rounded-full border border-border/60 bg-muted/80 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-muted-foreground">
           {deals.length}
         </span>
       </div>
-      <p className="text-xs text-muted-foreground">
+      <p className="mt-0.5 text-xs font-medium tabular-nums text-muted-foreground">
         {formatCurrency(totalValue, currency)}
       </p>
 

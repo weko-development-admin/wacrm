@@ -184,35 +184,40 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
       <aside
         className={cn(
           // Mobile: fixed drawer that slides in from the left.
-          "fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col border-r border-border bg-card",
+          "fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col border-r border-sidebar-border bg-sidebar/95 backdrop-blur-md",
           "transition-transform duration-200 ease-out will-change-transform",
           open ? "translate-x-0" : "-translate-x-full",
           // Desktop: static, always visible — reset all the mobile framing.
-          "lg:static lg:z-0 lg:w-60 lg:translate-x-0 lg:transition-none",
+          "lg:static lg:z-0 lg:w-[248px] lg:translate-x-0 lg:transition-none",
         )}
         aria-label={t("primaryNav")}
       >
         {/* Logo row. On mobile we put a close button here; on desktop the
             close button is hidden since the sidebar is always-visible. */}
-        <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4">
-          <Link href={isAgent ? "/inbox" : "/dashboard"} className="flex items-center gap-1">
-            <div className="flex h-10 w-10 items-center justify-center">
+        <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border/80 px-4">
+          <Link
+            href={isAgent ? "/inbox" : "/dashboard"}
+            className="group flex items-center gap-2.5"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/12 ring-1 ring-primary/25 transition-transform duration-150 group-hover:scale-105">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/weko.svg"
                 alt=""
-                className="h-10 w-10 object-contain"
+                className="h-5 w-5 object-contain"
               />
             </div>
-            <span className="text-sm font-semibold text-foreground">
-              {t("title")}
-            </span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-sm font-semibold tracking-tight text-sidebar-foreground">
+                {t("title")}
+              </span>
+            </div>
           </Link>
           <button
             type="button"
             onClick={onClose}
             aria-label={t("closeMenu")}
-            className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-foreground lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
@@ -242,18 +247,25 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     href={item.href}
                     className={cn(
                       // Taller on mobile so fingers can hit the row reliably (≥44px).
-                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
+                      "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 lg:py-2",
                       isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        ? "bg-primary-soft text-primary shadow-2xs ring-1 ring-primary/15 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-primary"
+                        : "text-muted-foreground hover:bg-sidebar-accent/80 hover:text-sidebar-foreground",
                     )}
                   >
-                    <item.icon className="h-4 w-4" />
-                    <span className="flex-1">{t(item.labelKey as string)}</span>
+                    <item.icon
+                      className={cn(
+                        "h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105",
+                        isActive
+                          ? "text-primary"
+                          : "text-muted-foreground group-hover:text-sidebar-foreground",
+                      )}
+                    />
+                    <span className="flex-1 truncate">{t(item.labelKey as string)}</span>
                     {item.beta && (
                       <span
                         aria-label={t("beta")}
-                        className="rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-300"
+                        className="rounded-full border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-500 dark:text-amber-300"
                       >
                         {t("beta")}
                       </span>
@@ -270,7 +282,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     {showNotificationBadge && (
                       <span
                         aria-label={t("unreadNotifications", { count: unreadNotifications })}
-                        className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground"
+                        className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground shadow-xs"
                       >
                         {unreadNotifications > 9 ? "9+" : unreadNotifications}
                       </span>
@@ -283,7 +295,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
           {visibleBottomNavItems.length > 0 && (
             <>
-              <div className="my-4 border-t border-border" />
+              <div className="my-4 border-t border-sidebar-border/80" />
 
               <ul className="flex flex-col gap-1">
                 {visibleBottomNavItems.map((item) => {
@@ -293,14 +305,21 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                       <Link
                         href={item.href}
                         className={cn(
-                          "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
+                          "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 lg:py-2",
                           isActive
-                            ? "bg-primary/10 text-primary"
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                            ? "bg-primary-soft text-primary shadow-2xs ring-1 ring-primary/15 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r-full before:bg-primary"
+                            : "text-muted-foreground hover:bg-sidebar-accent/80 hover:text-sidebar-foreground",
                         )}
                       >
-                        <item.icon className="h-4 w-4" />
-                        {t(item.labelKey as string)}
+                        <item.icon
+                          className={cn(
+                            "h-4 w-4 shrink-0 transition-transform duration-150 group-hover:scale-105",
+                            isActive
+                              ? "text-primary"
+                              : "text-muted-foreground group-hover:text-sidebar-foreground",
+                          )}
+                        />
+                        <span className="truncate">{t(item.labelKey as string)}</span>
                       </Link>
                     </li>
                   );
@@ -311,7 +330,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         </nav>
 
         {/* User section */}
-        <div className="shrink-0 border-t border-border p-3">
+        <div className="shrink-0 border-t border-sidebar-border/80 bg-card-2/40 p-3">
           {/* Account name display — surfaced only when the account
               name differs from the user's own name (see
               `showAccountStrip`). For a default solo account the two

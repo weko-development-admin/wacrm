@@ -39,22 +39,27 @@ export default function AgentsPage() {
   }, []);
 
   return (
-    <div>
-      <div className="flex items-center gap-2">
-        <Bot className="h-6 w-6 text-primary" />
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          {t('title')}
-        </h1>
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-border/70 bg-card/70 px-5 py-4 shadow-xs">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/20">
+            <Bot className="h-5 w-5" />
+          </span>
+          <div>
+            <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              {t('title')}
+            </h1>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              {t('description')}
+            </p>
+          </div>
+        </div>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">
-        {t('description')}
-      </p>
 
       {decided && (
         <Tabs
           value={tab}
           onValueChange={(v) => setTab(v as Tab)}
-          className="mt-6"
         >
           <TabsList>
             <TabsTrigger value="playground">

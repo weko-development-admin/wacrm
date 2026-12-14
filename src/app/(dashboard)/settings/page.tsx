@@ -86,9 +86,9 @@ function SettingsPageInner() {
   };
 
   return (
-    <div>
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+    <div className="space-y-6">
+      <div className="rounded-2xl border border-border/70 bg-card/70 px-5 py-4 shadow-xs">
+        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
           {t('pageTitle')}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -96,7 +96,7 @@ function SettingsPageInner() {
         </p>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[236px_minmax(0,1fr)] lg:items-start">
+      <div className="grid gap-6 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start">
         <SettingsRail active={section} onSelect={go} hints={hints} />
         <div className="min-w-0">{panel[section]}</div>
       </div>

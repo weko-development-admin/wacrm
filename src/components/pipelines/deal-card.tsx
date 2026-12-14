@@ -42,10 +42,10 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
         e.stopPropagation();
         onEdit(deal);
       }}
-      className={`group relative w-full cursor-pointer rounded-xl border border-border/50 bg-muted/70 pl-4 pr-3 py-3 text-left shadow-sm transition-all ${
+      className={`group relative w-full cursor-pointer rounded-xl border border-border/75 bg-card pl-4 pr-3.5 py-3.5 text-left shadow-xs transition-all duration-150 ${
         isOverlay
-          ? "shadow-xl"
-          : "hover:-translate-y-0.5 hover:border-border hover:bg-muted hover:shadow-lg"
+          ? "shadow-2xl ring-2 ring-primary/30"
+          : "hover:-translate-y-0.5 hover:border-border hover:bg-card-2 hover:shadow-md"
       }`}
     >
       {/* 4px left accent bar using stage color */}
@@ -81,12 +81,12 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
         <span className="truncate text-xs text-muted-foreground">{contactLabel}</span>
       </div>
 
-      <div className="mt-2 flex items-center justify-between">
-        <span className="text-sm font-bold text-primary">
+      <div className="mt-2.5 flex items-center justify-between">
+        <span className="text-sm font-bold tabular-nums text-primary">
           {formatCurrency(deal.value, deal.currency)}
         </span>
         {deal.expected_close_date && (
-          <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+          <span className="flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground">
             <Calendar className="h-3 w-3" />
             {formatDate(deal.expected_close_date, locale)}
           </span>
