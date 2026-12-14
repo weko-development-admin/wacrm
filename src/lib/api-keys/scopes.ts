@@ -15,6 +15,7 @@
 
 export const API_SCOPES = [
   'messages:send',
+  'otp:send',
   'messages:read',
   'contacts:read',
   'contacts:write',
@@ -28,6 +29,7 @@ export type ApiScope = (typeof API_SCOPES)[number];
 /** Human-readable descriptions, surfaced in the key-creation UI. */
 export const SCOPE_DESCRIPTIONS: Record<ApiScope, string> = {
   'messages:send': 'Send WhatsApp messages',
+  'otp:send': 'Send OTP verification templates only',
   'messages:read': 'Read messages and their delivery status',
   'contacts:read': 'List and read contacts',
   'contacts:write': 'Create and update contacts',

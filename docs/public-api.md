@@ -44,6 +44,7 @@ it. Grant the minimum.
 | Scope                | Allows                                   |
 | -------------------- | ---------------------------------------- |
 | `messages:send`      | Send WhatsApp messages                   |
+| `otp:send`           | Send OTP verification templates only     |
 | `messages:read`      | Read messages and delivery status        |
 | `contacts:read`      | List and read contacts                   |
 | `contacts:write`     | Create and update contacts               |
@@ -176,6 +177,29 @@ Response (201):
 Domain error codes beyond the table above: `whatsapp_not_configured`
 (400), `meta_error` (502 — the request reached Meta and it rejected the
 send), `template_malformed` (500).
+
+### `POST /api/v1/otp`
+
+Send an approved WhatsApp OTP verification template. Scope: `otp:send`.
+Use this when giving an external product/service an API key that must **only**
+send OTP templates (never free-form text, media, or marketing templates).
+
+`wacrm` automatically injects `otp` into the template's `{{1}}` body variable
+(if present) and any `COPY_CODE` or variable `URL` button.
+
+```bash
+curl -X POST https://your-crm.example.com/api/v1/otp \
+  -H "Authorization: Bearer wacrm_live_xxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "to": "+14155550123",
+    "otp": "482910",
+    "template_name": "otp_login",
+    "language": "en_US"
+  }'
+```
+
+Response (`201`): same shape as `POST /api/v1/messages`.
 
 ### `GET /api/v1/contacts`
 
