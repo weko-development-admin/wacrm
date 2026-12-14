@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
+import { canAccessAssignedConversation } from '@/lib/auth/conversation-access'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { loadAiConfig } from '@/lib/ai/config'
 import { buildConversationContext } from '@/lib/ai/context'
@@ -25,7 +26,7 @@ const t = getT('Api')
  */
 export async function POST(request: Request) {
   try {
-    const { supabase, accountId, userId } = await requireRole('agent')
+    const { supabase, accountId, userId, role } = await requireRole('agent')
 
     const userLimit = checkRateLimit(`ai-draft:${userId}`, RATE_LIMITS.aiDraft)
     if (!userLimit.success) return rateLimitResponse(userLimit)
@@ -50,7 +51,7 @@ export async function POST(request: Request) {
     // row means "not yours / not found" either way.
     const { data: conversation, error: convErr } = await supabase
       .from('conversations')
-      .select('id')
+      .select('id, assigned_agent_id')
       .eq('id', conversationId)
       .maybeSingle()
     if (convErr) {
@@ -59,6 +60,9 @@ export async function POST(request: Request) {
     }
     if (!conversation) {
       return NextResponse.json({ error: t('common.conversationNotFound') }, { status: 404 })
+    }
+    if (!canAccessAssignedConversation(role, userId, conversation.assigned_agent_id)) {
+      return NextResponse.json({ error: t('common.conversationNotFound') }, { status: 403 })
     }
 
     const config = await loadAiConfig(supabase, accountId).catch((err) => {

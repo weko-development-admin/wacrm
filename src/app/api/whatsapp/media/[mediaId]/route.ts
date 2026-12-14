@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getSessionUser, resolveProfileAccountId } from '@/lib/auth/session-user'
+import { hasMinRole, isAccountRole } from '@/lib/auth/roles'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
@@ -36,6 +37,29 @@ export async function GET(
         { error: t('common.profileNotLinked') },
         { status: 403 },
       )
+    }
+
+    // Non-admin users (agents/viewers) may only proxy media attached to a
+    // conversation they have access to (enforced by messages_select RLS).
+    const { data: roleRow } = await supabase
+      .from('profiles')
+      .select('account_role')
+      .eq('user_id', user.id)
+      .maybeSingle()
+    const role = (roleRow as { account_role?: unknown } | null)?.account_role
+    if (isAccountRole(role) && !hasMinRole(role, 'admin')) {
+      const { data: msg } = await supabase
+        .from('messages')
+        .select('id')
+        .eq('media_url', `/api/whatsapp/media/${mediaId}`)
+        .limit(1)
+        .maybeSingle()
+      if (!msg) {
+        return NextResponse.json(
+          { error: t('media.notFound') },
+          { status: 404 },
+        )
+      }
     }
 
     // Fetch and decrypt WhatsApp config

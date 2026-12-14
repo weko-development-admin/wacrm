@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
+import { hasMinRole, type AccountRole } from '@/lib/auth/roles'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { requireApiKey } from '@/lib/auth/api-context'
 import { toApiErrorResponse } from '@/lib/api/v1/respond'
 import { getT } from '@/lib/i18n/translate'
@@ -18,9 +20,17 @@ function notFound(): NextResponse {
   return NextResponse.json({ error: t('media.notFound') }, { status: 404 })
 }
 
-async function callerAccountId(
+async function callerContext(
   request: Request,
-): Promise<{ accountId: string } | { response: NextResponse }> {
+): Promise<
+  | {
+      accountId: string
+      userId?: string
+      role?: AccountRole
+      supabase?: SupabaseClient
+    }
+  | { response: NextResponse }
+> {
   if (request.headers.get('authorization')) {
     try {
       const ctx = await requireApiKey(request, 'messages:read')
@@ -31,7 +41,12 @@ async function callerAccountId(
   }
   try {
     const ctx = await getCurrentAccount()
-    return { accountId: ctx.accountId }
+    return {
+      accountId: ctx.accountId,
+      userId: ctx.userId,
+      role: ctx.role,
+      supabase: ctx.supabase,
+    }
   } catch (err) {
     return { response: toErrorResponse(err) }
   }
@@ -43,7 +58,7 @@ export async function GET(
 ) {
   const { bucket, path } = await params
 
-  const caller = await callerAccountId(request)
+  const caller = await callerContext(request)
   if ('response' in caller) return caller.response
 
   const ref = parseMediaObject(bucket, path ?? [])
@@ -51,6 +66,25 @@ export async function GET(
 
   if (!(await accountOwnsMedia(ref.owner, caller.accountId, adminMediaAccessDeps))) {
     return notFound()
+  }
+
+  // Non-admin session users (agents/viewers) may only read chat-media
+  // attachments belonging to conversations they can access (or files they
+  // uploaded themselves before the message row was persisted).
+  if (
+    ref.bucket === 'chat-media' &&
+    caller.supabase &&
+    caller.role &&
+    !hasMinRole(caller.role, 'admin') &&
+    !(ref.owner.kind === 'user' && ref.owner.id === caller.userId)
+  ) {
+    const { data: msg } = await caller.supabase
+      .from('messages')
+      .select('id')
+      .eq('media_url', `/api/media/${ref.bucket}/${ref.path}`)
+      .limit(1)
+      .maybeSingle()
+    if (!msg) return notFound()
   }
 
   const signed = await adminMediaAccessDeps.signObject(

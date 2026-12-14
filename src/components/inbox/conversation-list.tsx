@@ -25,6 +25,8 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { GatedButton } from "@/components/ui/gated-button";
 import { useCan } from "@/hooks/use-can";
+import { useAuth } from "@/hooks/use-auth";
+import { canAccessAssignedConversation } from "@/lib/auth/conversation-access";
 
 interface ConversationListProps {
   activeConversationId: string | null;
@@ -61,6 +63,7 @@ export function ConversationList({
   const t = useTranslations("Inbox.conversationList");
   const tGate = useTranslations("GatedButton");
   const canSend = useCan("send-messages");
+  const { user, accountRole, profileLoading } = useAuth();
   
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
@@ -107,6 +110,7 @@ export function ConversationList({
   });
 
   useEffect(() => {
+    if (profileLoading || !accountRole || !user?.id) return;
     const supabase = createClient();
     let cancelled = false;
 
@@ -130,7 +134,10 @@ export function ConversationList({
         return;
       }
 
-      onConversationsLoadedRef.current(normalizeConversations(data ?? []));
+      const normalized = normalizeConversations(data ?? []).filter((c) =>
+        canAccessAssignedConversation(accountRole, user.id, c.assigned_agent_id),
+      );
+      onConversationsLoadedRef.current(normalized);
       setLoading(false);
     })();
 
@@ -140,7 +147,7 @@ export function ConversationList({
     // `resyncToken` is included so the parent can force a refetch when
     // the realtime channel reconnects or the tab regains focus — catches
     // up on any events sent while the WS was disconnected or throttled.
-  }, [resyncToken]);
+  }, [resyncToken, profileLoading, accountRole, user?.id]);
 
   // Tag definitions for the filter picker — loaded once so labels/colours
   // stay stable regardless of which conversations happen to be loaded.

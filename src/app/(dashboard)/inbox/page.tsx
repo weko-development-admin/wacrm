@@ -10,6 +10,8 @@ import {
 } from "@/lib/inbox/conversations";
 import type { Conversation, Message, Contact, ConversationStatus } from "@/types";
 import { useRealtime } from "@/hooks/use-realtime";
+import { useAuth } from "@/hooks/use-auth";
+import { canAccessAssignedConversation } from "@/lib/auth/conversation-access";
 import { ConversationList } from "@/components/inbox/conversation-list";
 import { parseInboxFilter } from "@/lib/inbox/inbox-filters";
 import { MessageThread } from "@/components/inbox/message-thread";
@@ -54,6 +56,7 @@ function InboxPageInner() {
    * dashboard's recent-conversations list so the right thread opens
    * automatically instead of showing the empty center panel.
    */
+  const { user, accountId, accountRole } = useAuth();
   const deepLinkConvId = searchParams.get("c");
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -150,6 +153,33 @@ function InboxPageInner() {
     knownConvIdsRef.current = next;
   }, [conversations]);
 
+  const activeConversationIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    activeConversationIdRef.current = activeConversation?.id ?? null;
+  }, [activeConversation?.id]);
+
+  const canAccess = useCallback(
+    (assignedAgentId: string | null | undefined) => {
+      if (!accountRole || !user?.id) return false;
+      return canAccessAssignedConversation(accountRole, user.id, assignedAgentId);
+    },
+    [accountRole, user?.id],
+  );
+
+  const revokeConversationAccess = useCallback(
+    (conversationId: string) => {
+      setConversations((prev) => prev.filter((c) => c.id !== conversationId));
+      if (activeConversationIdRef.current === conversationId) {
+        setActiveConversation(null);
+        setActiveContact(null);
+        setMessages([]);
+        autoSelectedForDeepLinkRef.current = null;
+        router.replace("/inbox", { scroll: false });
+      }
+    },
+    [router],
+  );
+
   // Pull the conversation row with its `contact` joined and merge it
   // into state. Needed because Supabase Realtime payloads only carry the
   // row's own columns — a brand-new conversation arrives without a
@@ -181,6 +211,7 @@ function InboxPageInner() {
       }
       if (!data) return;
       const fetched = normalizeConversation(data);
+      if (!canAccess(fetched.assigned_agent_id)) return;
       setConversations((prev) => {
         const existing = prev.find((c) => c.id === fetched.id);
         if (existing) {
@@ -200,7 +231,7 @@ function InboxPageInner() {
     } finally {
       hydratingConvIdsRef.current.delete(convId);
     }
-  }, []);
+  }, [canAccess]);
 
   // Check WhatsApp connection status on mount
   useEffect(() => {
@@ -307,6 +338,7 @@ function InboxPageInner() {
       const conv = event.new;
 
       if (event.eventType === "INSERT") {
+        if (!canAccess(conv.assigned_agent_id)) return;
         // Prepend immediately for snappy UX so the new conv shows in the
         // list right away, then hydrate to fill in the `contact` join
         // (realtime payloads never include joins). Skip both if we
@@ -322,6 +354,10 @@ function InboxPageInner() {
       }
 
       if (event.eventType === "UPDATE") {
+        if (!canAccess(conv.assigned_agent_id)) {
+          revokeConversationAccess(conv.id);
+          return;
+        }
         if (knownConvIdsRef.current.has(conv.id)) {
           // If this UPDATE is for the conv the user is currently viewing,
           // suppress the incoming unread_count — the user is reading it
@@ -356,8 +392,64 @@ function InboxPageInner() {
         }
       }
     },
-    [activeConversation, hydrateConversation]
+    [activeConversation, canAccess, hydrateConversation, revokeConversationAccess]
   );
+
+  // Instant assignment broadcast channel: Supabase postgres_changes
+  // suppresses UPDATE events when the NEW row fails SELECT RLS (e.g.
+  // when Admin reassigns a thread from Sajid to Ankush). Broadcasting
+  // the assignment change on the account channel ensures Sajid's open
+  // view drops the conversation immediately without waiting for a resync.
+  const assignmentChannelRef = useRef<ReturnType<
+    ReturnType<typeof createClient>["channel"]
+  > | null>(null);
+  useEffect(() => {
+    if (!accountId) return;
+    const supabase = createClient();
+    const channel = supabase
+      .channel(`inbox-assignment:${accountId}`)
+      .on(
+        "broadcast",
+        { event: "assignment_changed" },
+        ({ payload }: { payload: { conversationId?: string; assignedAgentId?: string | null } }) => {
+          const conversationId = payload?.conversationId;
+          const assignedAgentId = payload?.assignedAgentId ?? null;
+          if (!conversationId) return;
+
+          if (!canAccess(assignedAgentId)) {
+            revokeConversationAccess(conversationId);
+            return;
+          }
+
+          if (!knownConvIdsRef.current.has(conversationId)) {
+            hydrateConversation(conversationId);
+            return;
+          }
+
+          setConversations((prev) =>
+            prev.map((c) =>
+              c.id === conversationId
+                ? { ...c, assigned_agent_id: assignedAgentId ?? undefined }
+                : c,
+            ),
+          );
+          if (activeConversationIdRef.current === conversationId) {
+            setActiveConversation((prev) =>
+              prev
+                ? { ...prev, assigned_agent_id: assignedAgentId ?? undefined }
+                : prev,
+            );
+          }
+        },
+      )
+      .subscribe();
+
+    assignmentChannelRef.current = channel;
+    return () => {
+      assignmentChannelRef.current = null;
+      supabase.removeChannel(channel);
+    };
+  }, [accountId, canAccess, hydrateConversation, revokeConversationAccess]);
 
   // Subscribe to realtime. The `isConnected` flag below feeds the
   // reconnect resync: realtime is best-effort and events sent while the
@@ -424,7 +516,18 @@ function InboxPageInner() {
 
   const handleConversationsLoaded = useCallback(
     (loaded: Conversation[]) => {
-      setConversations(loaded);
+      const accessible = loaded.filter((c) => canAccess(c.assigned_agent_id));
+      setConversations(accessible);
+      if (
+        activeConversationIdRef.current &&
+        !accessible.some((c) => c.id === activeConversationIdRef.current)
+      ) {
+        setActiveConversation(null);
+        setActiveContact(null);
+        setMessages([]);
+        autoSelectedForDeepLinkRef.current = null;
+        router.replace("/inbox", { scroll: false });
+      }
       // Resolve a pending deep-link here rather than in an effect — this
       // is an event handler, so the setState calls below are allowed by
       // react-hooks/set-state-in-effect. Runs once per ?c=<id> URL value
@@ -433,7 +536,7 @@ function InboxPageInner() {
       if (
         deepLinkConvId &&
         autoSelectedForDeepLinkRef.current !== deepLinkConvId &&
-        loaded.length > 0
+        accessible.length > 0
       ) {
         autoSelectedForDeepLinkRef.current = deepLinkConvId;
         // If the deep-linked conversation is already the active one
@@ -446,7 +549,7 @@ function InboxPageInner() {
         // refetch. The thread would read "No messages yet" until a
         // full page reload rehydrated state from scratch.
         if (activeConversation?.id === deepLinkConvId) return;
-        const match = loaded.find((c) => c.id === deepLinkConvId);
+        const match = accessible.find((c) => c.id === deepLinkConvId);
         if (match) {
           setActiveConversation(match);
           setActiveContact(match.contact ?? null);
@@ -465,7 +568,7 @@ function InboxPageInner() {
         }
       }
     },
-    [deepLinkConvId, activeConversation?.id]
+    [deepLinkConvId, activeConversation?.id, canAccess, router]
   );
 
   const handleSelectConversation = useCallback(
@@ -594,6 +697,17 @@ function InboxPageInner() {
 
   const handleAssignChange = useCallback(
     (conversationId: string, assignedAgentId: string | null) => {
+      void assignmentChannelRef.current?.send({
+        type: "broadcast",
+        event: "assignment_changed",
+        payload: { conversationId, assignedAgentId },
+      });
+
+      if (!canAccess(assignedAgentId)) {
+        revokeConversationAccess(conversationId);
+        return;
+      }
+
       setConversations((prev) =>
         prev.map((c) =>
           c.id === conversationId
@@ -609,7 +723,7 @@ function InboxPageInner() {
         );
       }
     },
-    [activeConversation]
+    [activeConversation, canAccess, revokeConversationAccess]
   );
 
   // On mobile (<lg) we show a SINGLE pane — either the list or the
