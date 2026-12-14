@@ -1,37 +1,37 @@
-# wacrm — open-source WhatsApp CRM
+# Weko Connect — open-source WhatsApp CRM
 
 > Free, MIT-licensed, self-hosted CRM for WhatsApp® — shared inbox,
 > contacts, sales pipelines, broadcasts, and no-code automations on the
 > official WhatsApp Business API. Fork it, brand it, host it.
 
-**Website and docs: [wacrm.tech](https://wacrm.tech)** ·
-[Docs](https://wacrm.tech/docs) ·
-[Compare with Kommo, Trengo, Chatwoot and others](https://wacrm.tech/alternatives) ·
-[Guides](https://wacrm.tech/blog)
+**Website and docs: [Weko Connect.tech](https://Weko Connect.tech)** ·
+[Docs](https://Weko Connect.tech/docs) ·
+[Compare with Kommo, Trengo, Chatwoot and others](https://Weko Connect.tech/alternatives) ·
+[Guides](https://Weko Connect.tech/blog)
 
 <p align="center">
-  <a href="https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST">
+  <a href="https://www.hostinger.com/web-apps-hosting?REFERRALCODE=Weko ConnectHOST">
     <img src="./.github/assets/hostinger-deploy.png" alt="Ship your Node.js app in one click — Deploy to Hostinger" width="900">
   </a>
 </p>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-violet.svg)](./LICENSE)
-[![CI](https://github.com/ArnasDon/wacrm/actions/workflows/ci.yml/badge.svg)](https://github.com/ArnasDon/wacrm/actions/workflows/ci.yml)
+[![CI](https://github.com/ArnasDon/Weko Connect/actions/workflows/ci.yml/badge.svg)](https://github.com/ArnasDon/Weko Connect/actions/workflows/ci.yml)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ecf8e?logo=supabase)](https://supabase.com)
-[![Stars](https://img.shields.io/github/stars/ArnasDon/wacrm?style=social)](https://github.com/ArnasDon/wacrm/stargazers)
+[![Stars](https://img.shields.io/github/stars/ArnasDon/Weko Connect?style=social)](https://github.com/ArnasDon/Weko Connect/stargazers)
 
 This repo is the product — clone or fork it to run your own CRM. The
 website, self-host docs and comparison guides are at
-[wacrm.tech](https://wacrm.tech).
+[Weko Connect.tech](https://Weko Connect.tech).
 
-> **Not to be confused with** the WACRM Chrome extension, the WACRM
-> Shopify app or wacrm.net. Those are separate products with a similar
-> name; this project is the open-source one at wacrm.tech.
+> **Not to be confused with** the Weko Connect Chrome extension, the Weko Connect
+> Shopify app or Weko Connect.net. Those are separate products with a similar
+> name; this project is the open-source one at Weko Connect.tech.
 
-## How wacrm compares
+## How Weko Connect compares
 
-| | wacrm | Hosted WhatsApp CRMs (Kommo, Trengo, respond.io, WATI) |
+| | Weko Connect | Hosted WhatsApp CRMs (Kommo, Trengo, respond.io, WATI) |
 |---|---|---|
 | Licence | MIT, free | Proprietary subscription |
 | Where your data lives | Your own Supabase project | The vendor's cloud |
@@ -40,13 +40,13 @@ website, self-host docs and comparison guides are at
 | Public API | Included | Often limited to higher plans |
 
 Detailed, sourced head-to-heads, including where each competitor is
-the better pick: [wacrm vs Kommo](https://wacrm.tech/blog/wacrm-vs-kommo) ·
-[vs Trengo](https://wacrm.tech/blog/wacrm-vs-trengo) ·
-[vs Chatwoot](https://wacrm.tech/blog/wacrm-vs-chatwoot) ·
-[vs respond.io](https://wacrm.tech/blog/wacrm-vs-respond-io) ·
-[vs WATI](https://wacrm.tech/blog/wacrm-vs-wati) ·
-[vs Interakt](https://wacrm.tech/blog/wacrm-vs-interakt) ·
-[best open-source WhatsApp CRMs](https://wacrm.tech/blog/best-open-source-whatsapp-crm)
+the better pick: [Weko Connect vs Kommo](https://Weko Connect.tech/blog/Weko Connect-vs-kommo) ·
+[vs Trengo](https://Weko Connect.tech/blog/Weko Connect-vs-trengo) ·
+[vs Chatwoot](https://Weko Connect.tech/blog/Weko Connect-vs-chatwoot) ·
+[vs respond.io](https://Weko Connect.tech/blog/Weko Connect-vs-respond-io) ·
+[vs WATI](https://Weko Connect.tech/blog/Weko Connect-vs-wati) ·
+[vs Interakt](https://Weko Connect.tech/blog/Weko Connect-vs-interakt) ·
+[best open-source WhatsApp CRMs](https://Weko Connect.tech/blog/best-open-source-whatsapp-crm)
 
 ## What you get out of the box
 
@@ -92,7 +92,7 @@ This is a **template**, not a product. Forking means you get:
   modules you don't, redesign anything. The stack is boring on
   purpose (Next.js + Supabase + Tailwind) so the learning curve is
   short.
-- **Zero ops to start** — [Hostinger](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST)
+- **Zero ops to start** — [Hostinger](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=Weko ConnectHOST)
   Managed Node.js deploys a fork in a few clicks. No Docker, no
   Kubernetes, no infra team needed.
   ([See below ↓](#-deploy-on-hostinger-recommended))
@@ -106,9 +106,9 @@ in an afternoon and make yours.
 ## Quick start
 
 ```bash
-# Fork on GitHub first: https://github.com/ArnasDon/wacrm → Fork
-git clone https://github.com/<your-username>/wacrm.git
-cd wacrm
+# Fork on GitHub first: https://github.com/ArnasDon/Weko Connect → Fork
+git clone https://github.com/<your-username>/Weko Connect.git
+cd Weko Connect
 npm install
 cp .env.local.example .env.local   # fill in Supabase + Meta creds
 npm run dev
@@ -127,17 +127,17 @@ Dockerfile + Docker Compose setup.
 ## 🚀 Deploy on Hostinger (recommended)
 
 <p align="center">
-  <a href="https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST">
+  <a href="https://www.hostinger.com/web-apps-hosting?REFERRALCODE=Weko ConnectHOST">
     <img src="./.github/assets/hostinger-deploy.png" alt="Ship your Node.js app in one click — Deploy to Hostinger" width="1000">
   </a>
 </p>
 <p align="center">
-  <a href="https://wacrm.tech/docs/deployment-hostinger">
-    <img src="https://img.shields.io/badge/Step--by--step_guide-wacrm.tech%2Fdocs-111?style=for-the-badge" alt="Step-by-step guide" height="44">
+  <a href="https://Weko Connect.tech/docs/deployment-hostinger">
+    <img src="https://img.shields.io/badge/Step--by--step_guide-Weko Connect.tech%2Fdocs-111?style=for-the-badge" alt="Step-by-step guide" height="44">
   </a>
 </p>
 
-**wacrm is built to run on [Hostinger](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST).**
+**Weko Connect is built to run on [Hostinger](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=Weko ConnectHOST).**
 It's the path we test, document, and recommend — and the fastest way
 to get a production-grade CRM live without owning a VPS or a
 Kubernetes cluster.
@@ -147,7 +147,7 @@ Kubernetes cluster.
 | | |
 |---|---|
 | **One-click Git deploy** | Connect your fork, push to `main`, Hostinger builds and ships it. No SSH, no Docker, no CI to wire up — this repo's own `main` deploys this way. |
-| **Managed Node.js** | Next.js 16 (App Router, server actions, ISR) runs out of the box on [Premium, Business, and Cloud](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=WACRMHOST) shared plans. You don't manage Node versions, processes, or reverse proxies. |
+| **Managed Node.js** | Next.js 16 (App Router, server actions, ISR) runs out of the box on [Premium, Business, and Cloud](https://www.hostinger.com/web-apps-hosting?REFERRALCODE=Weko ConnectHOST) shared plans. You don't manage Node versions, processes, or reverse proxies. |
 | **Free SSL + free domain** | Automatic Let's Encrypt on your custom domain (or a free one included with annual plans). HTTPS is on by default — required for the WhatsApp Business webhook. |
 | **Global CDN + LiteSpeed** | Static assets cached at the edge, dynamic routes served from LiteSpeed. Snappy dashboards out of the box, no Cloudflare setup required. |
 | **Env vars + logs in hPanel** | Set `SUPABASE_*`, `WHATSAPP_*`, and `ENCRYPTION_KEY` from the panel — no `.env` on the server. Live application logs in the same UI. |
@@ -164,9 +164,9 @@ Kubernetes cluster.
 4. Push to `main`. Hostinger builds and serves it. Done.
 
 Full walkthrough with screenshots:
-**[wacrm.tech/docs/deployment-hostinger](https://wacrm.tech/docs/deployment-hostinger)**.
+**[Weko Connect.tech/docs/deployment-hostinger](https://Weko Connect.tech/docs/deployment-hostinger)**.
 
-> _Note: wacrm is MIT-licensed and runs anywhere Node.js does
+> _Note: Weko Connect is MIT-licensed and runs anywhere Node.js does
 > (Vercel, Railway, your own VPS). Hostinger is recommended, not
 > required._
 
@@ -174,16 +174,16 @@ Full walkthrough with screenshots:
 
 Full self-host documentation — Supabase migrations, WhatsApp Business
 API config, and production deploy — lives at
-**[wacrm.tech/docs](https://wacrm.tech/docs)**.
+**[Weko Connect.tech/docs](https://Weko Connect.tech/docs)**.
 
 Key pages:
-- [Getting started](https://wacrm.tech/docs/getting-started)
-- [Supabase setup](https://wacrm.tech/docs/supabase-setup)
-- [WhatsApp setup](https://wacrm.tech/docs/whatsapp-setup)
-- [Environment variables](https://wacrm.tech/docs/environment-variables)
-- [Deploy on Hostinger](https://wacrm.tech/docs/deployment-hostinger)
-- [Architecture](https://wacrm.tech/docs/architecture)
-- [Troubleshooting](https://wacrm.tech/docs/troubleshooting)
+- [Getting started](https://Weko Connect.tech/docs/getting-started)
+- [Supabase setup](https://Weko Connect.tech/docs/supabase-setup)
+- [WhatsApp setup](https://Weko Connect.tech/docs/whatsapp-setup)
+- [Environment variables](https://Weko Connect.tech/docs/environment-variables)
+- [Deploy on Hostinger](https://Weko Connect.tech/docs/deployment-hostinger)
+- [Architecture](https://Weko Connect.tech/docs/architecture)
+- [Troubleshooting](https://Weko Connect.tech/docs/troubleshooting)
 - [WhatsApp connection troubleshooting](./docs/whatsapp-connection-troubleshooting.md)
   — what each "Save Configuration" error means, and the Meta code /
   trace id to quote to Meta support

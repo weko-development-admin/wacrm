@@ -462,7 +462,7 @@ describe('inbound webhook: idempotent insert (#367)', () => {
 })
 
 describe('inbound webhook: registration inferred from delivery (#775)', () => {
-  it('marks a number registered when Meta delivers its first message and wacrm never registered it', async () => {
+  it('marks a number registered when Meta delivers its first message and Weko Connect never registered it', async () => {
     h.state.configRegisteredAt = null
 
     await runWebhook()
@@ -1079,7 +1079,7 @@ describe('status webhook: failed statuses keep Meta\'s reason (#535)', () => {
   }
 
   it('hands code, title and details to the message status sync with the status', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => { })
     try {
       await runStatusWebhook(FAILED_STATUS)
     } finally {
@@ -1100,7 +1100,7 @@ describe('status webhook: failed statuses keep Meta\'s reason (#535)', () => {
   })
 
   it('logs one warning line carrying the wamid, code and title', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => { })
     try {
       await runStatusWebhook(FAILED_STATUS)
       expect(warn).toHaveBeenCalledTimes(1)
@@ -1116,7 +1116,7 @@ describe('status webhook: failed statuses keep Meta\'s reason (#535)', () => {
 
   it('folds the reason into broadcast_recipients.error_message', async () => {
     h.state.broadcastRecipient = { id: 'rec-1', status: 'sent' }
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => { })
     try {
       await runStatusWebhook(FAILED_STATUS)
     } finally {
@@ -1132,7 +1132,7 @@ describe('status webhook: failed statuses keep Meta\'s reason (#535)', () => {
   })
 
   it('a failed status with no errors array still flips status and stores no reason', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => { })
     try {
       await runStatusWebhook({ ...FAILED_STATUS, errors: undefined })
     } finally {
@@ -1147,7 +1147,7 @@ describe('status webhook: failed statuses keep Meta\'s reason (#535)', () => {
 
   it('a plain delivered status updates only status — error columns untouched', async () => {
     h.state.broadcastRecipient = { id: 'rec-1', status: 'sent' }
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => { })
     try {
       await runStatusWebhook({
         id: 'wamid.OUT1',

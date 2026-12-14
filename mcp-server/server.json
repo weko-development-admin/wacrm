@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ArnasDon/wacrm-mcp",
-  "description": "Drive a self-hosted wacrm WhatsApp CRM from Claude, Cursor and other MCP clients.",
+  "name": "io.github.ArnasDon/Weko Connect-mcp",
+  "description": "Drive a self-hosted Weko Connect WhatsApp CRM from Claude, Cursor and other MCP clients.",
   "repository": {
-    "url": "https://github.com/ArnasDon/wacrm",
+    "url": "https://github.com/ArnasDon/Weko Connect",
     "source": "github",
     "subfolder": "mcp-server"
   },
@@ -11,36 +11,36 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "wacrm-mcp",
+      "identifier": "Weko Connect-mcp",
       "version": "0.1.1",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "name": "WACRM_BASE_URL",
-          "description": "Base URL of your wacrm instance, e.g. https://crm.example.com",
+          "name": "Weko Connect_BASE_URL",
+          "description": "Base URL of your Weko Connect instance, e.g. https://crm.example.com",
           "isRequired": true,
           "isSecret": false,
           "format": "string"
         },
         {
-          "name": "WACRM_API_KEY",
-          "description": "wacrm API key (Settings → API keys). Its scopes decide what is allowed.",
+          "name": "Weko Connect_API_KEY",
+          "description": "Weko Connect API key (Settings → API keys). Its scopes decide what is allowed.",
           "isRequired": true,
           "isSecret": true,
           "format": "string"
         },
         {
-          "name": "WACRM_ENABLE_WRITES",
+          "name": "Weko Connect_ENABLE_WRITES",
           "description": "Set to true to expose contact create/update and message sending. Read-only when unset.",
           "isRequired": false,
           "isSecret": false,
           "format": "string"
         },
         {
-          "name": "WACRM_ENABLE_BROADCASTS",
-          "description": "Set to true to expose the mass-broadcast tool. Requires WACRM_ENABLE_WRITES.",
+          "name": "Weko Connect_ENABLE_BROADCASTS",
+          "description": "Set to true to expose the mass-broadcast tool. Requires Weko Connect_ENABLE_WRITES.",
           "isRequired": false,
           "isSecret": false,
           "format": "string"

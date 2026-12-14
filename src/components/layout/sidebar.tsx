@@ -119,8 +119,8 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
   const { profile, profileLoading, account, accountRole, isAgent, signOut } = useAuth();
   const visibleNavItems = isAgent
     ? navItems.filter(
-        (item) => item.href !== "/dashboard" && item.href !== "/agents",
-      )
+      (item) => item.href !== "/dashboard" && item.href !== "/agents",
+    )
     : navItems;
   const visibleBottomNavItems = isAgent
     ? bottomNavItems.filter((item) => item.href !== "/settings")
@@ -195,9 +195,14 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         {/* Logo row. On mobile we put a close button here; on desktop the
             close button is hidden since the sidebar is always-visible. */}
         <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4">
-          <Link href={isAgent ? "/inbox" : "/dashboard"} className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <MessageSquare className="h-4 w-4" />
+          <Link href={isAgent ? "/inbox" : "/dashboard"} className="flex items-center gap-1">
+            <div className="flex h-10 w-10 items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/weko.svg"
+                alt=""
+                className="h-10 w-10 object-contain"
+              />
             </div>
             <span className="text-sm font-semibold text-foreground">
               {t("title")}
