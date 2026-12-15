@@ -704,15 +704,15 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
 
       const res = isEditing
         ? await fetch(`/api/automations/${initial.id}`, {
-            method: "PATCH",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify(payload),
-          })
+          method: "PATCH",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        })
         : await fetch(`/api/automations`, {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify(payload),
-          })
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        })
 
       const body = await res.json().catch(() => ({}))
       if (!res.ok) {
@@ -740,7 +740,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
   }
 
   return (
-    <div className="fixed inset-0 flex flex-col bg-background">
+    <div className="fixed inset-0 z-30 flex flex-col bg-background">
       {/* Top bar. At sub-sm widths the "Active" label is hidden and the
           switch moves to the right of the save button, so the name input
           gets maximum width. */}
@@ -1346,10 +1346,10 @@ function ConditionEditor({
               subject === "time_of_day"
                 ? t("config.placeholderTime")
                 : subject === "contact_field"
-                ? t("config.placeholderContact")
-                : subject === "tag_presence"
-                ? t("config.placeholderTag")
-                : ""
+                  ? t("config.placeholderContact")
+                  : subject === "tag_presence"
+                    ? t("config.placeholderTag")
+                    : ""
             }
             value={(cfg.operand as string) ?? ""}
             onChange={(e) => set({ operand: e.target.value })}
@@ -1694,9 +1694,9 @@ export function fromServerSteps(nodes: ServerStepNode[]): BuilderStep[] {
     branches:
       n.step_type === "condition"
         ? {
-            yes: fromServerSteps(n.branches?.yes ?? []),
-            no: fromServerSteps(n.branches?.no ?? []),
-          }
+          yes: fromServerSteps(n.branches?.yes ?? []),
+          no: fromServerSteps(n.branches?.no ?? []),
+        }
         : undefined,
   }))
 }
