@@ -52,7 +52,7 @@ export async function resolveConversationByPhone(
   if (!sanitized) {
     throw new SendMessageError(
       'bad_request',
-      "'to' must be an international phone number with a leading + and country code (e.g. +14155550123)",
+      "Wrong Number",
       400
     );
   }
