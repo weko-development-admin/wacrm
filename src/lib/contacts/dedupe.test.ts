@@ -48,9 +48,9 @@ describe("isUniqueViolation", () => {
 describe("dedupeByPhone", () => {
   it("keeps the first occurrence and counts in-file duplicates", () => {
     const { unique, duplicates } = dedupeByPhone([
-      { phone: "+1 555-1111", name: "A" },
-      { phone: "+1 (555) 1111", name: "B" }, // same digits as #1
-      { phone: "+1 555-2222", name: "C" },
+      { phone: "+1 415 555-1111", name: "A" },
+      { phone: "+1 (415) 555-1111", name: "B" }, // same digits as #1
+      { phone: "+1 415 555-2222", name: "C" },
     ]);
     expect(unique.map((r) => r.name)).toEqual(["A", "C"]);
     expect(duplicates).toBe(1);
@@ -73,7 +73,7 @@ describe("dedupeByPhone", () => {
   it("drops rows with no digits, counted as invalid rather than duplicate", () => {
     const { unique, duplicates, invalid } = dedupeByPhone([
       { phone: "   " },
-      { phone: "+1 555-3333" },
+      { phone: "+1 415 555-3333" },
     ]);
     expect(unique).toHaveLength(1);
     expect(duplicates).toBe(0);
