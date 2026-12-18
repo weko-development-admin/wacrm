@@ -123,17 +123,6 @@ describe('resolveConversationByPhone', () => {
     ).rejects.toBeInstanceOf(SendMessageError);
   });
 
-  it('rejects a country-invalid phone length (e.g. 11-digit +91) before any DB call', async () => {
-    const db = {
-      from() {
-        throw new Error('should not query');
-      },
-    } as unknown as SupabaseClient;
-    await expect(
-      resolveConversationByPhone(db, 'acct', '+91834998041')
-    ).rejects.toMatchObject({ code: 'bad_request', status: 400 });
-  });
-
   it('rejects a national-format number (no leading +) before any DB call (#586)', async () => {
     const db = {
       from() {

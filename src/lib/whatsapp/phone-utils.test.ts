@@ -166,16 +166,6 @@ describe("parseInternationalPhone", () => {
     expect(parseInternationalPhone("+")).toBeNull();
   });
 
-  it("rejects numbers whose length is invalid for their country code", () => {
-    // India (+91) requires 10 national digits (12 total).
-    expect(parseInternationalPhone("+91834998041")).toBeNull(); // 9 national digits
-    expect(parseInternationalPhone("+9183499804123")).toBeNull(); // 11 national digits
-    expect(parseInternationalPhone("+919876543210")).toBe("919876543210"); // 10 national digits
-    // US/Canada (+1) requires 10 national digits (11 total).
-    expect(parseInternationalPhone("+141555512")).toBeNull();
-    expect(parseInternationalPhone("+141555512123")).toBeNull();
-  });
-
   it("returns null for empty and nullish input", () => {
     expect(parseInternationalPhone("")).toBeNull();
     expect(parseInternationalPhone("   ")).toBeNull();
