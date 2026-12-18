@@ -76,13 +76,115 @@ export function isValidE164(phone: string): boolean {
  * `+` load-bearing at every boundary where raw input enters is what the
  * error messages ("E.164 format, e.g. +14155550123") already promised.
  */
+/**
+ * Expected National Significant Number (NSN) digit length ranges [min, max]
+ * keyed by ITU-T E.164 country calling code (without `+`).
+ *
+ * Used by `parseInternationalPhone` to reject numbers whose length is
+ * impossible for their country code (e.g. "+91834998041" has only 9 digits
+ * after India's +91 instead of 10), which otherwise pass generic 8–15
+ * digit E.164 checks and get accepted asynchronously by Meta's API.
+ */
+const COUNTRY_NSN_LENGTHS: Readonly<Record<string, readonly [number, number]>> = {
+  // 1-digit calling codes
+  '1': [10, 10],
+  '7': [10, 10],
+  // 2-digit calling codes
+  '20': [8, 10],
+  '27': [9, 9],
+  '30': [10, 10],
+  '31': [9, 9],
+  '32': [8, 9],
+  '33': [9, 9],
+  '34': [9, 9],
+  '36': [8, 9],
+  '39': [6, 11],
+  '40': [9, 9],
+  '41': [9, 9],
+  '43': [7, 13],
+  '44': [9, 10],
+  '45': [8, 8],
+  '46': [7, 10],
+  '47': [8, 8],
+  '48': [9, 9],
+  '49': [6, 12],
+  '51': [8, 9],
+  '52': [10, 10],
+  '54': [10, 11],
+  '55': [10, 11],
+  '56': [9, 9],
+  '57': [10, 10],
+  '58': [10, 10],
+  '60': [8, 10],
+  '61': [9, 9],
+  '62': [8, 12],
+  '63': [9, 10],
+  '64': [8, 10],
+  '65': [8, 8],
+  '66': [8, 9],
+  '81': [9, 10],
+  '82': [8, 11],
+  '84': [9, 10],
+  '86': [10, 11],
+  '90': [10, 10],
+  '91': [10, 10],
+  '92': [9, 10],
+  '94': [9, 9],
+  // 3-digit calling codes
+  '212': [9, 9],
+  '213': [8, 9],
+  '233': [9, 9],
+  '234': [8, 10],
+  '254': [9, 9],
+  '255': [9, 9],
+  '256': [9, 9],
+  '351': [9, 9],
+  '353': [7, 9],
+  '358': [6, 10],
+  '359': [8, 9],
+  '370': [8, 8],
+  '371': [8, 8],
+  '372': [7, 8],
+  '380': [9, 9],
+  '381': [8, 9],
+  '385': [8, 9],
+  '386': [8, 8],
+  '420': [9, 9],
+  '421': [9, 9],
+  '852': [8, 8],
+  '880': [9, 10],
+  '886': [8, 9],
+  '962': [8, 9],
+  '965': [8, 8],
+  '966': [9, 9],
+  '971': [8, 9],
+  '972': [8, 9],
+  '974': [8, 8],
+  '977': [8, 10],
+}
+
+function hasValidCountryNumberLength(digits: string): boolean {
+  for (const ccLen of [3, 2, 1]) {
+    if (digits.length <= ccLen) continue
+    const cc = digits.slice(0, ccLen)
+    const range = COUNTRY_NSN_LENGTHS[cc]
+    if (range) {
+      const nsnLen = digits.length - ccLen
+      return nsnLen >= range[0] && nsnLen <= range[1]
+    }
+  }
+  // Unlisted country code: fall back to generic E.164 bounds (already checked).
+  return true
+}
+
 export function parseInternationalPhone(raw: string | null | undefined): string | null {
   if (!raw) return null
   const compact = raw.trim().replace(/[\s().-]/g, '')
   if (!compact.startsWith('+')) return null
   const digits = compact.slice(1)
   if (!/^\d+$/.test(digits)) return null
-  return isValidE164(digits) ? digits : null
+  if (!isValidE164(digits)) return null
+  return hasValidCountryNumberLength(digits) ? digits : null
 }
 
 /**
